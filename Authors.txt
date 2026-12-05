@@ -1,0 +1,9 @@
+Brave Manda [1,2]*; Jianguo Yan [1]; Hakim Saibi [3]; Weijia Sun [4]; Chikondi Chisenga [5]
+
+1. State Key Laboratory of Information Engineering in Surveying, Mapping and Remote Sensing (LIESMARS), Wuhan University, Box 129, Luoyu Road, Wuhan, China.
+2. Geological Survey of Malawi, P.O. Box 27, Zomba, Malawi.
+3. Department of Geosciences, College of Science, United Arab Emirates University, Al-Ain, P.O. Box No. 15551, Al-Ain, UAE.
+4. Institute of Geology and Geophysics, Chinese Academy of Sciences, No. 19, Beitucheng Western Road, Chaoyang District, 100029, Beijing, China.
+5. Department of Earth Sciences, Ndata School of Climate and Earth Sciences, Malawi University of Science and Technology, P.O. Box 5196, Limbe, Malawi.
+
+*Corresponding author email: brave.manda@mining.gov.mw
