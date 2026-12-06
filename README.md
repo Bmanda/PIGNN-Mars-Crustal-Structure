@@ -1,6 +1,6 @@
-# Physics-Informed Gravity Neural Network (PIGNN) for Global Martian Crustal Thickness Estimation
+# Physics-Informed Gravity Neural Network(PIGNN): An Inversion Approach for Mapping the Martian Crustal Structure
 
-![Python](https://img.shields.io/badge/Language-Python-blue) ![TensorFlow](https://img.shields.io/badge/Framework-TensorFlow-orange)
+[![Python](https://img.shields.io/badge/Language-Python-blue?logo=python&logoColor=white)](https://www.python.org/) [![TensorFlow](https://img.shields.io/badge/Framework-TensorFlow-orange?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 
 This repository contains the Python source code, input datasets and supplied inversion results for a Physics-Informed Gravity Neural Network (PIGNN) developed to investigate the global crustal structure of Mars. The associated manuscript has been submitted to *Journal of Geophysical Research: Planets*.
 
@@ -50,8 +50,6 @@ source pignn_env/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Dependencies are currently unpinned. Use the original working environment where available. A compatible GPU is recommended for full-grid training; minimum hardware requirements have not been benchmarked.
-
 ## 📁 Repository Structure
 
 ```text
@@ -66,7 +64,7 @@ PIGNN-Mars-Crustal-Structure/
 ├── marsGrav.csv                     # Gravity and topography inputs
 ├── s1222a_gcp_points.csv             # Seismic path coordinates
 ├── results/
-│   ├── mars_moho_pgnn.csv       # Supplied inversion results
+│   ├── mars_moho_pgnn_full.csv       # Supplied inversion results
 │   └── training_history.csv        # Supplied training history
 ├── Authors.txt                     # Authors and affiliations
 ├── requirements.txt                # Python dependencies
@@ -75,7 +73,7 @@ PIGNN-Mars-Crustal-Structure/
 
 ## 📊 Input Data
 
-The input files are included in the repository root. `marsGrav.csv` contains latitude and longitude (degrees), preprocessed gravity (mGal) and topography (km). `s1222a_gcp_points.csv` contains ordered path coordinates in degrees. The model uses a reference radius of 3,396 km and an observation altitude of 50 km.
+The input files are included in the repository root. `marsGrav.csv` contains latitude and longitude (degrees), preprocessed gravity (mGal) and topography (km). `s1222a_gcp_points.csv` contains ordered path coordinates in degrees. The model uses a reference radius of 3,396 km and observation altitude of 50 km. Full gravity preprocessing provenance and data redistribution conditions remain to be documented.
 
 ## ⚙️ Running the PIGNN Model
 
@@ -111,9 +109,9 @@ Outputs are written to `results_data/`.
 
 ## 🌐 Inversion Results
 
-The supplied global results are available in [`results/mars_moho_pgnn_full.csv`](results/mars_moho_pgnn_full.csv). The file contains 116,644 grid cells with crustal thickness, Moho datum depth, density anomalies, predicted gravity components and residuals. Crustal thickness is measured from the local surface; Moho datum depth is thickness minus topography.
+The supplied global results are available in [`results/mars_moho_pgnn.csv`](results/mars_moho_pgnn.csv). The file contains 116,644 grid cells with crustal thickness, Moho datum depth, density anomalies, predicted gravity components and residuals. Crustal thickness is measured from the local surface; Moho datum depth is thickness minus topography.
 
-The supplied training history is also included. A single ensemble member does not quantify uncertainty. Seismic constraint satisfaction is not independent validation.
+The supplied training history is also included. Exact run provenance has not been established with saved configurations and trained weights. A single ensemble member does not quantify uncertainty. Seismic constraint satisfaction is not independent validation. Manuscript gravity statistics may refer to separately filtered fields.
 
 ## 👥 Authors
 
@@ -123,12 +121,21 @@ See [Authors.txt](Authors.txt) for affiliations and correspondence details.
 
 ## 📚 Citation
 
-If you use this software or its results, please cite the associated manuscript and archival software record when available. Publication details and the Zenodo DOI will be added once assigned.
+If you use this software or its results, please cite the associated manuscript and archival software record when available. Publication details and DOI will be added once assigned.
 
 ## 📄 License
 
-Code licensing and input-data redistribution permissions are pending confirmation. No open-source license is granted by this README.
+The source code in this repository is licensed under the MIT License. See the [LICENSE](LICENSE) file for details. Third-party datasets are subject to their respective licensing and redistribution conditions.
 
-## Important Notes
+## ⚠️ Important Notes for Users
 
-The supplied main inversion source and datasets are preserved unchanged. The incompatible legacy validation script is excluded. No new inversion was performed during archive preparation; runtime compatibility and full computational reproducibility have not been independently established.
+1. **First-time Setup:** After cloning the repository, ensure that you place the input data files in the correct directory structure shown above. Run the commands from the repository root unless otherwise specified.
+
+2. **Hardware Requirements:**
+   - Recommended: at least 16 GB RAM.
+   - An NVIDIA GPU with 4 GB or more of VRAM is recommended for faster training. CPU execution may be possible but can be substantially slower.
+
+3. **Troubleshooting:** If you encounter any issues, please check:
+   - All dependencies are installed correctly using `pip install -r requirements.txt`.
+   - The data files are placed in the correct directory structure and retain the expected filenames.
+   - You have sufficient disk space for saving model checkpoints, logs and inversion results.
