@@ -109,9 +109,9 @@ Outputs are written to `results_data/`.
 
 ## 🌐 Inversion Results
 
-The supplied global results are available in [`results/mars_moho_pgnn.csv`](results/mars_moho_pgnn.csv). The file contains 116,644 grid cells with crustal thickness, Moho datum depth, density anomalies, predicted gravity components and residuals. Crustal thickness is measured from the local surface; Moho datum depth is thickness minus topography.
+The supplied global results are available in [`results/mars_moho_pgnn.csv`](PIGNN%20Mars%20Crustal%20Structure/results/mars_moho_pgnn.csv). The file contains 116,644 grid cells with crustal thickness, Moho datum depth, density anomalies, predicted gravity components and residuals. Crustal thickness is measured from the local surface; Moho datum depth is thickness minus topography.
 
-The supplied training history is also included. Exact run provenance has not been established with saved configurations and trained weights. A single ensemble member does not quantify uncertainty. Seismic constraint satisfaction is not independent validation. Manuscript gravity statistics may refer to separately filtered fields.
+The supplied [training history](PIGNN%20Mars%20Crustal%20Structure/results/training_history.csv) is also included. Exact run provenance has not been established with saved configurations and trained weights. A single ensemble member does not quantify uncertainty. Seismic constraint satisfaction is not independent validation. Manuscript gravity statistics may refer to separately filtered fields.
 
 ## 👥 Authors
 
